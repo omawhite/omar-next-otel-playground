@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { searchFlag } from '@/flags';
 import PokemonSearch from './_components/PokemonSearch';
 
 export const metadata: Metadata = {
@@ -16,6 +18,10 @@ interface PokemonSearchPageProps {
 }
 
 export default async function PokeSearchPage({ searchParams }: PokemonSearchPageProps) {
+  if (!(await searchFlag())) {
+    notFound();
+  }
+
   const params = await searchParams;
 
   // Determine initial search term from URL parameters
