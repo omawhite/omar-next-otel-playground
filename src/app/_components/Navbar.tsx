@@ -8,7 +8,11 @@ import {
 } from '@/components/ui/navigation-menu';
 import { ModeToggle } from '@/components/theme-toggle';
 
-export default function Navbar() {
+interface NavbarProps {
+  searchEnabled: boolean;
+}
+
+export default function Navbar({ searchEnabled }: NavbarProps) {
   return (
     <nav className="w-full bg-card border-b border-border py-4 px-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -32,13 +36,15 @@ export default function Navbar() {
                   </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
-              <NavigationMenuItem>
-                <NavigationMenuLink asChild>
-                  <Link href="/search" className="text-primary hover:text-primary/80 underline text-lg font-medium">
-                    Search
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
+              {searchEnabled && (
+                <NavigationMenuItem>
+                  <NavigationMenuLink asChild>
+                    <Link href="/search" className="text-primary hover:text-primary/80 underline text-lg font-medium">
+                      Search
+                    </Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              )}
             </NavigationMenuList>
           </NavigationMenu>
           <ModeToggle />

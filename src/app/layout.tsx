@@ -6,6 +6,8 @@ import Navbar from "./_components/Navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { FlagValues } from "flags/react";
+import { searchFlag } from "@/flags";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,11 +24,13 @@ export const metadata: Metadata = {
   description: "Demo application for messing around with opentelemetry featuring next.js and the poke api",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const searchEnabled = await searchFlag();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body
@@ -39,10 +43,12 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <Navbar />
+            <Navbar searchEnabled={searchEnabled} />
             {children}
             <Analytics />
             <SpeedInsights />
+            {/* Reports resolved flag values to Flags Explorer in the Vercel Toolbar */}
+            <FlagValues values={{ [searchFlag.key]: searchEnabled }} />
           </ThemeProvider>
         </ReactQueryProvider>
       </body>
